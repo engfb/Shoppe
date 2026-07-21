@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divisor de Etiquetas Shopee</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem;
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-border: #d4d1ca; --color-divider: #dcd9d5;
+      --color-text: #28251d; --color-text-muted: #7a7974; --color-primary: #01696f; --color-primary-hover: #0c4e54; --color-primary-highlight: #cedcd8;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.06); --shadow-md: 0 4px 12px rgba(0,0,0,.08); --shadow-lg: 0 12px 32px rgba(0,0,0,.12);
+      --font-display: 'Boska', Georgia, serif; --font-body: 'Satoshi', Inter, sans-serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-border: #393836; --color-divider: #262523;
+      --color-text: #cdccca; --color-text-muted: #797876; --color-primary: #4f98a3; --color-primary-hover: #227f8b; --color-primary-highlight: #313b3b;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.2); --shadow-md: 0 4px 12px rgba(0,0,0,.3); --shadow-lg: 0 12px 32px rgba(0,0,0,.4);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+    body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;color:var(--color-text);background:linear-gradient(180deg,var(--color-bg),var(--color-surface));}
+    button,input,select{font:inherit;color:inherit}
+    img,canvas{display:block;max-width:100%;height:auto}
+    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    .app{max-width:1200px;margin:0 auto;padding:var(--space-6)}
+    .skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:var(--space-4);top:var(--space-4);background:var(--color-surface-2);padding:var(--space-3);z-index:10}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);margin-bottom:var(--space-6)}
+    .brand{display:flex;align-items:center;gap:var(--space-3)}
+    .logo{width:40px;height:40px;border-radius:12px;background:var(--color-primary);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-md)}
+    .logo svg{width:24px;height:24px}
+    h1{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.1}
+    .muted{color:var(--color-text-muted)}
+    .panel{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+    .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:var(--space-6);margin-bottom:var(--space-6)}
+    .hero .panel{padding:var(--space-6)}
+    .controls{display:grid;gap:var(--space-4)}
+    .actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+    .btn{min-height:44px;padding:0.8rem 1rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:transparent;cursor:pointer;transition:.18s ease}
+    .btn:hover{border-color:var(--color-primary);color:var(--color-primary)}
+    .btn-primary{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+    .btn-primary:hover{background:var(--color-primary-hover);color:#fff}
+    .dropzone{border:1px dashed var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);background:var(--color-surface);display:grid;gap:var(--space-3);justify-items:start}
+    .dropzone.drag{border-color:var(--color-primary);background:var(--color-primary-highlight)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+    label{display:grid;gap:var(--space-2);font-size:var(--text-sm)}
+    input[type="number"], select{min-height:44px;padding:0.75rem 0.9rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-bg)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-bottom:var(--space-6)}
+    .stat{padding:var(--space-4)}
+    .stat strong{display:block;font-size:var(--text-lg)}
+    .preview-wrap{padding:var(--space-4);border:none;box-shadow:none;background:transparent}
+    .preview-toolbar{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center;padding:var(--space-4);border-bottom:1px solid var(--color-divider)}
+    .preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);padding:var(--space-4)}
+    .label-card{background:#fff;border:none;border-radius:0;overflow:hidden;box-shadow:none}
+    .label-card canvas{width:100%;background:#fff}
+    .label-meta{padding:var(--space-3);font-size:var(--text-sm);color:#444;border-top:none}
+    .status{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--color-primary-highlight);font-size:var(--text-sm)}
+    .tips{display:grid;gap:var(--space-2);font-size:var(--text-sm)}
+    @page { size: A4 portrait; margin: 0; }
+    @media (max-width: 900px){.hero,.grid,.stats{grid-template-columns:1fr}.topbar,.preview-toolbar{flex-direction:column;align-items:flex-start}}
+    @media print {
+      @page { size: 100mm 150mm; margin: 0; }
+      html,body{width:100mm !important;height:150mm !important;background:#fff !important}
+      body *{visibility:hidden !important}
+      #printContainer, #printContainer *{visibility:visible !important}
+      .no-print, #previewGrid, .preview-toolbar{display:none !important}
+      .app, main, .preview-wrap{max-width:none !important; width:100mm !important; height:150mm !important; padding:0 !important; margin:0 !important; border:none !important; box-shadow:none !important; background:#fff !important}
+      #printContainer{display:block !important; position:absolute !important; inset:0 !important; width:100mm !important}
+      .print-sheet{page-break-after:always;break-after:page;width:100mm;height:150mm;display:flex !important;align-items:stretch;justify-content:stretch;overflow:hidden;margin:0;padding:0;border:none}
+      .print-sheet:last-child{page-break-after:auto !important;break-after:auto !important}
+      .print-sheet canvas{display:block;border:none;outline:none;box-shadow:none;width:100mm !important;height:150mm !important;object-fit:fill;image-rendering:high-quality}
+      .label-card{border:none;box-shadow:none;border-radius:0}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="app">
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14v12H5z"/><path d="M9 6V4h6v2"/><path d="M8 11h8M8 15h5"/></svg>
+        </div>
+        <div>
+          <h1>Divisor de Etiquetas Shopee</h1>
+          <p class="muted">Abre o PDF A4 com 4 etiquetas e prepara impressão em etiqueta 10 x 15 cm no próprio navegador.</p>
+        </div>
+      </div>
+      <button class="btn" data-theme-toggle aria-label="Alternar tema">🌙</button>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="panel no-print controls">
+          <div class="dropzone" id="dropzone">
+            <strong>Selecione ou arraste o PDF</strong>
+            <p class="muted">Funciona melhor quando cada página tem 4 etiquetas em grade 2x2, como no seu PDF da Shopee. O arquivo anexado mostra exatamente esse padrão.[file:1]</p>
+            <input id="pdfFile" type="file" accept="application/pdf" />
+          </div>
+          <div class="grid">
+            <label>Colunas
+              <select id="cols"><option value="2" selected>2</option><option value="1">1</option></select>
+            </label>
+            <label>Linhas
+              <select id="rows"><option value="2" selected>2</option><option value="1">1</option></select>
+            </label>
+            <label>Margem interna horizontal (px)
+              <input id="padX" type="number" min="0" max="40" value="0" />
+            </label>
+            <label>Margem interna vertical (px)
+              <input id="padY" type="number" min="0" max="40" value="0" />
+            </label>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="processBtn">Processar PDF</button>
+            <button class="btn" id="printBtn" disabled>Imprimir 1 por folha</button>
+            <button class="btn" id="clearBtn">Limpar</button>
+          </div>
+          <div class="status" id="status">Aguardando PDF.</div>
+        </div>
+
+        <aside class="panel no-print" style="padding:var(--space-6)">
+          <strong>Como usar</strong>
+          <div class="tips">
+            <p>1. Baixe o PDF de etiquetas em massa da Shopee.</p>
+            <p>2. Abra este HTML no GitHub Pages, Codespaces ou qualquer navegador moderno.</p>
+            <p>3. Envie o PDF, clique em processar e depois em imprimir.</p>
+            <p>4. Na impressão, cada etiqueta sai no formato 10 x 15 cm, ocupando toda a área da etiqueta.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats no-print" id="stats" hidden>
+        <div class="panel stat"><span class="muted">Páginas do PDF</span><strong id="pdfPages">0</strong></div>
+        <div class="panel stat"><span class="muted">Etiquetas detectadas</span><strong id="labelCount">0</strong></div>
+        <div class="panel stat"><span class="muted">Modo atual</span><strong id="layoutMode">2 x 2</strong></div>
+      </section>
+
+      <section class="panel preview-wrap">
+        <div class="preview-toolbar no-print">
+          <div>
+            <strong>Pré-visualização</strong>
+            <p class="muted">Etiquetas vazias são ignoradas automaticamente e cada etiqueta válida vira uma página separada na impressão.</p>
+          </div>
+        </div>
+        <div id="previewGrid" class="preview-grid"></div>
+        <div id="printContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs" type="module"></script>
+  <script type="module">
+    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.5.136/pdf.worker.min.mjs';
+
+    const html = document.documentElement;
+    const toggle = document.querySelector('[data-theme-toggle]');
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    html.setAttribute('data-theme', theme);
+    toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    });
+
+    const pdfFile = document.getElementById('pdfFile');
+    const processBtn = document.getElementById('processBtn');
+    const printBtn = document.getElementById('printBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const previewGrid = document.getElementById('previewGrid');
+    const printContainer = document.getElementById('printContainer');
+    const statusEl = document.getElementById('status');
+    const dropzone = document.getElementById('dropzone');
+    const stats = document.getElementById('stats');
+    const pdfPages = document.getElementById('pdfPages');
+    const labelCount = document.getElementById('labelCount');
+    const layoutMode = document.getElementById('layoutMode');
+    const colsEl = document.getElementById('cols');
+    const rowsEl = document.getElementById('rows');
+    const padXEl = document.getElementById('padX');
+    const padYEl = document.getElementById('padY');
+
+    let generatedSheets = [];
+
+    function isBlankLabel(canvas) {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const { width, height } = canvas;
+      const data = ctx.getImageData(0, 0, width, height).data;
+      let darkPixels = 0;
+      const total = width * height;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+        if (a === 0) continue;
+        const lum = (r + g + b) / 3;
+        if (lum < 245) darkPixels++;
+      }
+      return (darkPixels / total) < 0.01;
+    }
+
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('drag'); }));
+    dropzone.addEventListener('drop', e => {
+      const file = e.dataTransfer.files?.[0];
+      if (file && file.type === 'application/pdf') {
+        pdfFile.files = e.dataTransfer.files;
+        setStatus(`PDF selecionado: ${file.name}`);
+      }
+    });
+    pdfFile.addEventListener('change', () => {
+      const file = pdfFile.files?.[0];
+      setStatus(file ? `PDF selecionado: ${file.name}` : 'Aguardando PDF.');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      pdfFile.value = '';
+      previewGrid.innerHTML = '';
+      printContainer.innerHTML = '';
+      generatedSheets = [];
+      stats.hidden = true;
+      printBtn.disabled = true;
+      setStatus('Limpo. Aguardando PDF.');
+    });
+
+    printBtn.addEventListener('click', () => {
+      if (!generatedSheets.length) return;
+      window.print();
+    });
+
+    processBtn.addEventListener('click', async () => {
+      const file = pdfFile.files?.[0];
+      if (!file) {
+        setStatus('Selecione um PDF antes de processar.');
+        return;
+      }
+      const cols = Number(colsEl.value);
+      const rows = Number(rowsEl.value);
+      const padX = Number(padXEl.value || 0);
+      const padY = Number(padYEl.value || 0);
+      layoutMode.textContent = `${cols} x ${rows}`;
+      previewGrid.innerHTML = '';
+      printContainer.innerHTML = '';
+      generatedSheets = [];
+      printBtn.disabled = true;
+      setStatus('Lendo PDF e separando etiquetas...');
+
+      try {
+        const bytes = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+        pdfPages.textContent = pdf.numPages;
+        let total = 0;
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const viewport = page.getViewport({ scale: 2.2 });
+          const fullCanvas = document.createElement('canvas');
+          const fullCtx = fullCanvas.getContext('2d', { willReadFrequently: true });
+          fullCanvas.width = Math.floor(viewport.width);
+          fullCanvas.height = Math.floor(viewport.height);
+          await page.render({ canvasContext: fullCtx, viewport }).promise;
+
+          const pieceWidth = Math.floor(fullCanvas.width / cols);
+          const pieceHeight = Math.floor(fullCanvas.height / rows);
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const sx = c * pieceWidth + padX;
+              const sy = r * pieceHeight + padY;
+              const sw = pieceWidth - padX * 2;
+              const sh = pieceHeight - padY * 2;
+              const labelCanvas = document.createElement('canvas');
+              const ctx = labelCanvas.getContext('2d');
+              labelCanvas.width = sw;
+              labelCanvas.height = sh;
+              ctx.fillStyle = '#fff';
+              ctx.fillRect(0, 0, sw, sh);
+              ctx.drawImage(fullCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+              if (isBlankLabel(labelCanvas)) {
+                continue;
+              }
+              total += 1;
+              addPreview(labelCanvas, pageNum, total);
+              addPrintSheet(labelCanvas);
+              generatedSheets.push(labelCanvas);
+            }
+          }
+        }
+
+        labelCount.textContent = total;
+        stats.hidden = false;
+        printBtn.disabled = total === 0;
+        setStatus(total ? `Concluído. ${total} etiquetas prontas para imprimir, uma por folha.` : 'Nenhuma etiqueta válida foi encontrada.');
+      } catch (error) {
+        console.error(error);
+        setStatus('Erro ao ler o PDF. Tente novamente com outro arquivo ou recarregue a página.');
+      }
+    });
+
+    function addPreview(sourceCanvas, pageNum, labelNum) {
+      const card = document.createElement('article');
+      card.className = 'label-card';
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = sourceCanvas.width;
+      canvas.height = sourceCanvas.height;
+      ctx.drawImage(sourceCanvas, 0, 0);
+      const meta = document.createElement('div');
+      meta.className = 'label-meta';
+      meta.textContent = `Etiqueta ${labelNum} · origem página ${pageNum}`;
+      card.append(canvas, meta);
+      previewGrid.appendChild(card);
+    }
+
+    function addPrintSheet(sourceCanvas) {
+      const sheet = document.createElement('section');
+      sheet.className = 'print-sheet';
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = sourceCanvas.width;
+      canvas.height = sourceCanvas.height;
+      ctx.drawImage(sourceCanvas, 0, 0);
+      sheet.appendChild(canvas);
+      printContainer.appendChild(sheet);
+    }
+
+    function setStatus(text) {
+      statusEl.textContent = text;
+    }
+  </script>
+</body>
+</html>
